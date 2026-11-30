@@ -438,7 +438,7 @@ setActivePinia(createPinia().use(createPersistPlugin({
       '跨端一致的小屏细节：0.5px hairline 细边框（transform 缩放方案）、按压反馈等平台差异由库内统一处理',
       '组合式 API + 强类型 UTS：props / events 全量类型标注，UTS / TS 提示到位；动画走 UniElement.animate，无 @keyframes 依赖',
       '无全局副作用：组件样式自包含，仅引用同包 vars.scss，无全局样式注入，随用随取',
-      '组件矩阵覆盖基础、布局、表单、反馈与展示（Button / Cell / Grid / Icon 250+ / Image / Input / Space / Divider / Loading / Badge / Overlay / Popup / Toast 等）：0.5.0 达 46 个，0.6.0 达 65 个（日期 / 日期范围 / 时间 / 时间范围 / 通用 / 农历选择器各三件套，统一「面板 / 弹层 / 输入框」三分形态），0.7.0 达 79 个（数字键盘、密码输入、单选四件套、评分、搜索、分段控制器、列表选择三件套），并配套 69 个纯函数的日期工具集',
+      '组件矩阵覆盖基础、布局、表单、反馈与展示（Button / Cell / Grid / Icon 250+ / Image / Input / Space / Divider / Loading / Badge / Overlay / Popup / Toast 等）：0.5.0 达 46 个，0.6.0 达 65 个（日期 / 日期范围 / 时间 / 时间范围 / 通用 / 农历选择器各三件套，统一「面板 / 弹层 / 输入框」三分形态），0.7.0 达 79 个（数字键盘、密码输入、单选四件套、评分、搜索、分段控制器、列表选择三件套），0.8.0 达 86 个（手风琴、手写签名、滑动条、步进器、开关、文件上传），并配套 69 个纯函数的日期工具集',
     ],
     install: 'npm install @meng-xi/unix-ui',
     installNote:
@@ -528,6 +528,40 @@ setActivePinia(createPinia().use(createPersistPlugin({
     repo: 'https://github.com/MengXi-Studio/create-uni-app',
     docs: 'https://mengxi-studio.github.io/create-uni-app/',
     npm: { pkg: '@meng-xi/create-uni-app' },
+  },
+  {
+    slug: 'mengxi-ark',
+    name: 'mengxi-ark',
+    platform: '通用',
+    tagline: '渐进式中台前端框架：轻量可开箱，中台可插拔',
+    description:
+      '面向 Vue 3 的中后台前端框架（曦舟）。所谓「渐进」，是因为基座可选：不引入 runtime 时只装组件与 hooks；装了基座后自动获得 Tab 工作台、菜单与模块注册。业务组件支持双模式——独立运行时由 props 驱动，接入基座后自动探测上下文联动，上下文缺失时静默降级。UI 层与 Ant Design Vue / Element Plus 解耦，切换实现时业务代码零改动。',
+    features: [
+      '基座可选：不引入 runtime 时只用组件与 hooks；安装基座后自动联动 Tab 工作台、菜单、会话与模块注册',
+      '业务组件双模式：独立运行由 props 驱动，中台场景通过 inject 探测上下文联动，缺失上下文时自动降级',
+      '八个包分层：utils / theme / hooks / components / biz-components / runtime / dsl-render / cli，单向依赖、全 TypeScript strict',
+      'UI 库解耦：Design Token（--mx-*）与适配层同时支持 Ant Design Vue 与 Element Plus，切换实现无需改业务代码',
+      '手写 SFC 优先，DSL Schema 渲染可选加速；Lov、单据 Table、审批面板等业务语义组件开箱可用',
+      '配套 create-mengxi-ark 脚手架与独立 / 中台两套 demo，当前处于 1.0.0-beta 阶段',
+    ],
+    install: 'pnpm add @mengxi-ark/components @mengxi-ark/hooks @mengxi-ark/utils @mengxi-ark/theme',
+    installNote:
+      '需要中台基座时追加 @mengxi-ark/runtime @mengxi-ark/dsl-render；也可以 pnpm create mengxi-ark 直接生成项目模板。当前版本为 1.0.0-beta。',
+    usage: `import { formatDate, formatMoney } from '@mengxi-ark/utils'
+import { useRequest } from '@mengxi-ark/hooks'
+
+formatMoney(12345.6, { symbol: '¥' }) // '¥12,345.60'
+
+const { data, loading, run } = useRequest(() => fetchUser(id), { immediate: true })`,
+    usageLang: 'TypeScript',
+    useCases: [
+      '想从中后台组件库起步，后续再接入统一工作台的团队',
+      '已有 Ant Design Vue 或 Element Plus 技术栈，希望业务组件与具体 UI 库解耦',
+      '需要 Lov、单据表格、审批面板等业务语义组件的企业后台',
+    ],
+    repo: 'https://github.com/MengXi-Studio/mengxi-ark',
+    docs: 'https://mengxi-studio.github.io/mengxi-ark/',
+    npm: { pkg: '@mengxi-ark/components' },
   },
   {
     slug: 'vite-plugin',

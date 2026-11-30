@@ -16,20 +16,8 @@ const related = computed(() =>
     : [],
 )
 
-const npmBadge = computed(() => {
-  const npm = project.value?.npm
-  if (!npm) return null
-  return {
-    version: `https://img.shields.io/npm/v/${encodeURIComponent(npm.pkg)}?style=flat-square&color=2b9939`,
-    downloads: `https://img.shields.io/npm/dm/${encodeURIComponent(npm.pkg)}?style=flat-square&color=2b9939`,
-    href: `https://www.npmjs.com/package/${npm.pkg}`,
-  }
-})
-
-const starBadge = computed(
-  () =>
-    project.value &&
-    `https://img.shields.io/github/stars/MengXi-Studio/${project.value.slug}?style=flat-square&color=2b9939`,
+const catalogNo = computed(() =>
+  String(projects.findIndex((p) => p.slug === slug.value) + 1).padStart(2, '0'),
 )
 
 const {
@@ -58,63 +46,98 @@ const displayStars = computed(() =>
 <template>
   <main v-if="project" class="detail-page">
     <div class="container">
-      <!-- 项目头 -->
-      <header class="detail-header fade-up">
-        <div class="detail-title-row">
-          <h1 class="detail-title">{{ project.name }}</h1>
+      <nav class="breadcrumb" aria-label="面包屑">
+        <RouterLink to="/">目录</RouterLink>
+        <span class="sep">/</span>
+        <span>{{ catalogNo }}</span>
+        <span class="sep">/</span>
+        <span class="current">{{ project.name }}</span>
+      </nav>
+
+      <!-- 工程件页眉 -->
+      <header class="detail-header" v-reveal>
+        <div class="detail-top">
           <span class="platform-tag" :class="platformClass[project.platform]">
             {{ platformLabel[project.platform] }}
           </span>
+          <span class="detail-no">CATALOG NO. {{ catalogNo }}</span>
         </div>
+        <h1 class="detail-title">{{ project.name }}</h1>
         <p class="detail-desc">{{ project.description }}</p>
-        <div class="detail-badges" v-reveal.stagger>
-          <img v-if="starBadge" :src="starBadge" alt="stars" />
-          <template v-if="npmBadge">
-            <a :href="npmBadge.href" target="_blank" rel="noopener noreferrer">
-              <img :src="npmBadge.version" alt="npm version" />
-            </a>
-            <a :href="npmBadge.href" target="_blank" rel="noopener noreferrer">
-              <img :src="npmBadge.downloads" alt="npm downloads" />
-            </a>
+
+        <div class="spec-strip">
+          <template v-if="project.npm && displayNpm">
+            <div class="spec">
+              <span class="spec-label">最新版本</span>
+              <span class="spec-value">v{{ displayNpm.version ?? '—' }}</span>
+            </div>
+            <div class="spec">
+              <span class="spec-label">发布日期</span>
+              <span class="spec-value">{{ displayNpm.date ?? '—' }}</span>
+            </div>
+            <div class="spec">
+              <span class="spec-label">月下载</span>
+              <span class="spec-value">{{ displayNpm.downloads ?? '—' }}</span>
+            </div>
+            <div class="spec">
+              <span class="spec-label">Stars</span>
+              <span class="spec-value">
+                <span class="stars-inline"><StarIcon />{{ displayStars ?? '—' }}</span>
+              </span>
+            </div>
           </template>
-          <a
-            v-if="project.docs"
-            :href="project.docs"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="https://img.shields.io/badge/docs-在线文档-2b9939?style=flat-square"
-              alt="docs"
-            />
-          </a>
+          <template v-else>
+            <div class="spec">
+              <span class="spec-label">获取方式</span>
+              <span class="spec-value">GitHub<small>未发布 npm 包</small></span>
+            </div>
+            <div class="spec">
+              <span class="spec-label">协议</span>
+              <span class="spec-value">MIT</span>
+            </div>
+            <div class="spec">
+              <span class="spec-label">Stars</span>
+              <span class="spec-value">
+                <span class="stars-inline"><StarIcon />{{ displayStars ?? '—' }}</span>
+              </span>
+            </div>
+            <div class="spec">
+              <span class="spec-label">问题反馈</span>
+              <span class="spec-value">Issue</span>
+            </div>
+          </template>
         </div>
       </header>
 
       <!-- 功能特性 -->
       <section class="detail-section" v-reveal>
-        <h2 class="detail-section-title">功能特性</h2>
-        <div class="feature-list" v-reveal.stagger>
-          <div v-for="f in project.features" :key="f" class="glass-card feature-item">
-            <span class="check"><CheckIcon /></span>
+        <div class="sec-head">
+          <span class="sec-no">01</span>
+          <h2>功能特性</h2>
+        </div>
+        <div v-reveal.stagger>
+          <div v-for="f in project.features" :key="f" class="feature-row">
+            <span class="feature-check"><CheckIcon /></span>
             <p>{{ f }}</p>
           </div>
         </div>
       </section>
 
-      <!-- 快速开始 -->
+      <!-- 安装与用法 -->
       <section class="detail-section" v-reveal>
-        <h2 class="detail-section-title">快速开始</h2>
+        <div class="sec-head">
+          <span class="sec-no">02</span>
+          <h2>安装与用法</h2>
+        </div>
         <template v-if="project.install">
           <CopyBlock :command="project.install" :title="project.npm?.pkg" />
-          <p v-if="project.installNote" class="section-desc" style="margin-bottom: 16px">
-            {{ project.installNote }}
-          </p>
+          <p v-if="project.installNote" class="note-inline">{{ project.installNote }}</p>
         </template>
-        <div v-else class="glass-card scene-item">
-          <span class="dot" />
-          <p>该项目尚未发布 npm 包，请前往 <a :href="project.repo" target="_blank" rel="noopener noreferrer" style="color: var(--green)">GitHub 仓库</a> 获取源码与使用方式。</p>
-        </div>
+        <p v-else class="note-inline">
+          该项目未发布 npm 包，请前往
+          <a :href="project.repo" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+          获取源码与使用方式。
+        </p>
         <template v-if="project.usage">
           <CopyBlock v-if="project.usageLang === 'Shell'" :command="project.usage" title="Shell" />
           <pre v-else class="code-block"><code>{{ project.usage }}</code></pre>
@@ -123,61 +146,26 @@ const displayStars = computed(() =>
 
       <!-- 适用场景 -->
       <section class="detail-section" v-reveal>
-        <h2 class="detail-section-title">适用场景</h2>
-        <div class="scene-list">
-          <div v-for="u in project.useCases" :key="u" class="glass-card scene-item">
-            <span class="dot" />
+        <div class="sec-head">
+          <span class="sec-no">03</span>
+          <h2>适用场景</h2>
+        </div>
+        <div v-reveal.stagger>
+          <div v-for="(u, i) in project.useCases" :key="u" class="scene-row">
+            <span class="scene-no">{{ String(i + 1).padStart(2, '0') }}</span>
             <p>{{ u }}</p>
           </div>
         </div>
       </section>
 
-      <!-- 版本信息 -->
+      <!-- 相关链接 -->
       <section class="detail-section" v-reveal>
-        <h2 class="detail-section-title">版本信息</h2>
-        <div class="meta-grid">
-          <template v-if="project.npm && displayNpm">
-            <div class="glass-card meta-card">
-              <div class="meta-label">npm 包</div>
-              <div class="meta-value">{{ project.npm.pkg }}</div>
-            </div>
-            <div class="glass-card meta-card">
-              <div class="meta-label">最新版本</div>
-              <div class="meta-value">
-                v{{ displayNpm.version ?? '—' }}
-                <small v-if="displayNpm.date">发布于 {{ displayNpm.date }}</small>
-              </div>
-            </div>
-            <div class="glass-card meta-card">
-              <div class="meta-label">月下载</div>
-              <div class="meta-value">{{ displayNpm.downloads ?? '—' }}</div>
-            </div>
-          </template>
-          <template v-else>
-            <div class="glass-card meta-card">
-              <div class="meta-label">获取方式</div>
-              <div class="meta-value">GitHub 仓库 <small>未发布 npm</small></div>
-            </div>
-            <div class="glass-card meta-card">
-              <div class="meta-label">协议</div>
-              <div class="meta-value">MIT License</div>
-            </div>
-            <div class="glass-card meta-card">
-              <div class="meta-label">Stars</div>
-              <div class="meta-value">
-                <StarIcon style="color: #e3b341; vertical-align: -2px" />
-                {{ displayStars ?? '—' }}
-              </div>
-            </div>
-          </template>
+        <div class="sec-head">
+          <span class="sec-no">04</span>
+          <h2>相关链接</h2>
         </div>
-      </section>
-
-      <!-- 链接 -->
-      <section class="detail-section" v-reveal>
-        <h2 class="detail-section-title">相关链接</h2>
-        <div class="link-grid">
-          <a class="glass-card link-card" :href="project.repo" target="_blank" rel="noopener noreferrer">
+        <div class="link-grid" v-reveal.stagger>
+          <a class="link-card" :href="project.repo" target="_blank" rel="noopener noreferrer">
             <span class="link-icon"><GithubIcon /></span>
             <div>
               <h4>GitHub 仓库</h4>
@@ -186,7 +174,7 @@ const displayStars = computed(() =>
           </a>
           <a
             v-if="project.docs"
-            class="glass-card link-card"
+            class="link-card"
             :href="project.docs"
             target="_blank"
             rel="noopener noreferrer"
@@ -199,7 +187,7 @@ const displayStars = computed(() =>
           </a>
           <a
             v-if="project.npm"
-            class="glass-card link-card"
+            class="link-card"
             :href="`https://www.npmjs.com/package/${project.npm.pkg}`"
             target="_blank"
             rel="noopener noreferrer"
@@ -211,7 +199,7 @@ const displayStars = computed(() =>
             </div>
           </a>
           <a
-            class="glass-card link-card"
+            class="link-card"
             :href="`${project.repo}/issues`"
             target="_blank"
             rel="noopener noreferrer"
@@ -225,11 +213,14 @@ const displayStars = computed(() =>
         </div>
       </section>
 
-      <!-- 相关项目 -->
+      <!-- 同系列 -->
       <section v-if="related.length" class="detail-section" v-reveal>
-        <h2 class="detail-section-title">相关项目</h2>
+        <div class="sec-head">
+          <span class="sec-no">05</span>
+          <h2>同平台工程</h2>
+        </div>
         <div class="related-grid">
-          <ProjectCard v-for="p in related" :key="p.slug" v-tilt :project="p" />
+          <ProjectCard v-for="p in related" :key="p.slug" :project="p" />
         </div>
       </section>
     </div>
@@ -237,8 +228,9 @@ const displayStars = computed(() =>
 
   <!-- 未找到 -->
   <main v-else class="not-found">
-    <div class="not-found-code">404</div>
-    <p>未找到该项目，可能已被移动或重命名。</p>
-    <RouterLink to="/" class="btn btn-primary">返回首页</RouterLink>
+    <p class="nf-mono">Error 404 / catalog missing</p>
+    <h1 class="nf-title">此页缺号</h1>
+    <p class="nf-desc">目录里没有这件工程，它可能已被移动或重命名。</p>
+    <RouterLink to="/" class="btn btn-primary">返回目录</RouterLink>
   </main>
 </template>

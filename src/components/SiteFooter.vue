@@ -17,12 +17,14 @@ const docLinks = projects.filter(p => p.docs).map(p => ({ label: p.name, href: p
 						<span>MengXi-Studio</span>
 					</div>
 
-					<p class="footer-desc">专注 uni-app / uni-app x 生态的开源工作室，让「一套代码，多端运行」更简单、更高效。</p>
+					<p class="footer-desc">
+						一本持续增补的开源工程手册：为跨端与中后台开发提供可复用的基建，全部以 MIT 协议发布。
+					</p>
 				</div>
 
 				<div class="footer-links">
 					<div class="footer-col">
-						<h5>项目</h5>
+						<h5>工程件</h5>
 
 						<div class="footer-list">
 							<RouterLink v-for="p in projects" :key="p.slug" :to="`/projects/${p.slug}`">
@@ -41,13 +43,15 @@ const docLinks = projects.filter(p => p.docs).map(p => ({ label: p.name, href: p
 					</div>
 
 					<div class="footer-col">
-						<h5>链接</h5>
+						<h5>档案</h5>
 
-						<a href="https://github.com/MengXi-Studio" target="_blank" rel="noopener noreferrer"> GitHub 组织 </a>
+						<div class="footer-list">
+							<a href="https://github.com/MengXi-Studio" target="_blank" rel="noopener noreferrer"> GitHub 组织 </a>
 
-						<a href="https://www.npmjs.com/org/meng-xi" target="_blank" rel="noopener noreferrer"> npm 组织 </a>
+							<a href="https://www.npmjs.com/org/meng-xi" target="_blank" rel="noopener noreferrer"> npm 组织 </a>
 
-						<a href="https://github.com/orgs/MengXi-Studio/issues" target="_blank" rel="noopener noreferrer"> 反馈 Issue </a>
+							<a href="https://github.com/orgs/MengXi-Studio/issues" target="_blank" rel="noopener noreferrer"> 反馈 Issue </a>
+						</div>
 					</div>
 				</div>
 			</div>

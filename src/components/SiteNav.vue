@@ -19,15 +19,24 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 <template>
   <header class="site-nav" :class="{ scrolled }">
     <div class="site-nav-inner">
-      <RouterLink to="/" class="nav-brand">
+      <RouterLink to="/" class="nav-brand" aria-label="MengXi-Studio 首页">
         <img :src="asset('images/logo.png')" alt="MengXi-Studio" />
-        <span>MengXi-Studio</span>
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">梦曦工作室</span>
+          <span class="nav-brand-sub">MENGXI-STUDIO</span>
+        </span>
       </RouterLink>
 
-      <nav class="nav-links">
-        <RouterLink class="nav-link" :to="{ path: '/', hash: '#projects' }">项目</RouterLink>
-        <RouterLink class="nav-link" :to="{ path: '/', hash: '#about' }">关于</RouterLink>
-        <RouterLink class="nav-link" :to="{ path: '/', hash: '#community' }">社区</RouterLink>
+      <nav class="nav-links" aria-label="主导航">
+        <RouterLink class="nav-link" :to="{ path: '/', hash: '#projects' }">
+          <span class="nav-index">01</span>工程件
+        </RouterLink>
+        <RouterLink class="nav-link" :to="{ path: '/', hash: '#about' }">
+          <span class="nav-index">02</span>编者的话
+        </RouterLink>
+        <RouterLink class="nav-link" :to="{ path: '/', hash: '#community' }">
+          <span class="nav-index">03</span>社群
+        </RouterLink>
         <a
           class="nav-github"
           href="https://github.com/MengXi-Studio"

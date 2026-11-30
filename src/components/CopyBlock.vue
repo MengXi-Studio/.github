@@ -31,16 +31,16 @@ async function copy() {
 </script>
 
 <template>
-  <div v-if="command" class="terminal">
-    <div class="terminal-head">
-      <div class="terminal-dots"><span /><span /><span /></div>
-      <span class="terminal-title">{{ title ?? 'Terminal' }}</span>
-      <button class="copy-btn" :class="{ copied }" type="button" @click="copy">
+  <div v-if="command" class="shell">
+    <div class="shell-head">
+      <span class="shell-title">{{ title ?? 'Terminal' }}</span>
+      <button class="shell-copy" type="button" @click="copy">
         {{ copied ? '已复制' : '复制' }}
       </button>
     </div>
-    <div class="terminal-body">
-      <span class="prompt">$ </span><span class="cmd">{{ command }}</span>
+    <div class="shell-body">
+      <span class="shell-prompt">$</span>
+      <code class="shell-cmd">{{ command }}</code>
     </div>
   </div>
 

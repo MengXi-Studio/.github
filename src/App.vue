@@ -6,7 +6,7 @@ import SiteFooter from '@/components/SiteFooter.vue'
 
 const route = useRoute()
 
-// 滚动进度条 / 返回顶部 / 背景网格视差（统一 rAF 节流）
+// 阅读进度 / 回顶按钮（统一 rAF 节流）
 const progress = ref(0)
 const showTop = ref(false)
 let ticking = false
@@ -18,8 +18,7 @@ function onScroll(): void {
     const y = window.scrollY
     const max = document.documentElement.scrollHeight - window.innerHeight
     progress.value = max > 0 ? Math.min(y / max, 1) : 0
-    showTop.value = y > 480
-    document.documentElement.style.setProperty('--grid-y', String(y % 56))
+    showTop.value = y > 520
     ticking = false
   })
 }
@@ -40,7 +39,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="page-backdrop" aria-hidden="true" />
   <div class="scroll-progress" :style="{ transform: `scaleX(${progress})` }" aria-hidden="true" />
   <SiteNav />
   <RouterView v-slot="{ Component }">
@@ -49,16 +47,13 @@ onUnmounted(() => {
     </Transition>
   </RouterView>
   <SiteFooter />
-  <button class="back-to-top" :class="{ visible: showTop }" aria-label="返回顶部" @click="toTop">
-    <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
+  <button class="back-to-top" :class="{ visible: showTop }" aria-label="回到卷首" @click="toTop">
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
       <path
         fill-rule="evenodd"
-        d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6a.5.5 0 1 0 .708.708L8 2.207l5.646 5.647a.5.5 0 0 0 .708-.708l-6-6Z"
+        d="M8.354 1.646a.5.5 0 0 0-.708 0l-6 6a.5.5 0 0 0 .708.708L8 2.707l5.646 5.647a.5.5 0 0 0 .708-.708l-6-6Z"
       />
-      <path
-        fill-rule="evenodd"
-        d="M8 3a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-1 0v-11A.5.5 0 0 1 8 3Z"
-      />
+      <path fill-rule="evenodd" d="M8 2.5a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-1 0V3a.5.5 0 0 1 .5-.5Z" />
     </svg>
   </button>
 </template>

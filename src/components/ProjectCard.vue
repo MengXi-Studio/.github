@@ -1,56 +1,56 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import type { Project } from '@/data/projects'
-import { platformClass, platformLabel } from '@/data/projects'
+import { projects, platformClass, platformLabel, type Project } from '@/data/projects'
 import { useLiveStats } from '@/utils/live-stats'
-import { GithubIcon, BookIcon, StarIcon } from './icons'
+import { StarIcon } from './icons'
 
 const props = defineProps<{ project: Project }>()
 
 const { stars: liveStars } = useLiveStats()
 const displayStars = computed(() => liveStars.value[props.project.slug])
+
+// 目录序号：按 projects 中的编目顺序固定，与筛选无关
+const catalogNo = computed(() => {
+  const i = projects.findIndex((p) => p.slug === props.project.slug)
+  return String(i + 1).padStart(2, '0')
+})
 </script>
 
 <template>
-  <article class="glass-card project-card">
-    <div class="project-card-top">
-      <RouterLink :to="`/projects/${project.slug}`" class="project-name">
-        {{ project.name }}
-      </RouterLink>
+  <article class="project-card">
+    <div class="card-top">
+      <span class="card-no">NO. {{ catalogNo }}</span>
       <span class="platform-tag" :class="platformClass[project.platform]">
         {{ platformLabel[project.platform] }}
       </span>
     </div>
 
-    <p class="project-tagline">{{ project.tagline }}</p>
+    <h3 class="card-name">
+      <RouterLink :to="`/projects/${project.slug}`">{{ project.name }}</RouterLink>
+    </h3>
 
-    <div class="project-card-foot">
-      <span class="project-stars">
+    <p class="card-tagline">{{ project.tagline }}</p>
+
+    <div class="card-foot">
+      <span class="card-stars">
         <StarIcon />
         {{ displayStars ?? '—' }}
       </span>
-      <div class="project-links">
+      <div class="card-links">
         <a
           v-if="project.docs"
-          class="icon-link"
+          class="card-link"
           :href="project.docs"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <BookIcon />
-          文档
+          文档 ↗
         </a>
-        <a
-          class="icon-link"
-          :href="project.repo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <GithubIcon />
-          仓库
+        <a class="card-link" :href="project.repo" target="_blank" rel="noopener noreferrer">
+          仓库 ↗
         </a>
-        <RouterLink class="icon-link" :to="`/projects/${project.slug}`">详情</RouterLink>
+        <RouterLink class="card-link" :to="`/projects/${project.slug}`">详情 →</RouterLink>
       </div>
     </div>
   </article>

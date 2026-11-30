@@ -22,9 +22,9 @@
 
 # 👋 欢迎来到 MengXi-Studio
 
-专注 **uni-app / uni-app x 生态**的开源工作室，让「一套代码，多端运行」更简单、更高效。
+专注 **uni-app / uni-app x 生态**的开源工作室，让「一套代码，多端运行」更简单、更高效；也把同一套工程标准带到了 **Vue 3 中后台**。
 
-我们致力于为跨平台开发者打造高质量、易用且可定制的工具库与组件库，持续投入于路由管理、网络请求、UI 组件、脚手架与构建插件等基础能力建设。
+我们致力于为跨平台开发者打造高质量、易用且可定制的工具库与组件库，持续投入于路由管理、网络请求、UI 组件、中台框架、脚手架与构建插件等基础能力建设。
 
 ## 🗂 项目一览
 
@@ -56,6 +56,12 @@
 | [uni-ui](https://github.com/MengXi-Studio/uni-ui) | 基于 uni-app 开发的轻量级、高可定制性 UI 组件库，一套代码，多端运行 | —                                                        |
 | [unix-ui](https://github.com/MengXi-Studio/unix-ui) | 为 uni-app x 提供功能完善的 UI 组件库，UTS + uvue 一套组件多端覆盖 | [在线文档](https://mengxi-studio.github.io/unix-ui/)     |
 
+### 🏗 中台框架
+
+| 项目 | 简介 | 文档 |
+| --- | --- | --- |
+| [mengxi-ark](https://github.com/MengXi-Studio/mengxi-ark) | 渐进式中台前端框架（曦舟）：基座可选、业务组件双模式，适配 Ant Design Vue 与 Element Plus | [在线文档](https://mengxi-studio.github.io/mengxi-ark/) |
+
 ### 📦 模板与脚手架
 
 | 项目                                                                    | 简介                                                        | 文档                                                        |
@@ -74,9 +80,9 @@
 
 MengXi-Studio 欢迎有意愿改善 uni-app 生态开发体验的朋友加入，让我们一起把 uni-app 系列产品变得更好。❤
 
-|                      梦曦软件开发工作室                      |                          微信总群                           |                        微信公告通知群                        |                    QQ 交流群 560903974                    |                    QQ 交流群 1058502344                    |                           微信公众号                           |
-| :----------------------------------------------------------: | :--------------------------------------------------------: | :----------------------------------------------------------: | :-------------------------------------------------------: | :--------------------------------------------------------: | :------------------------------------------------------------: |
-| <img src="../public/images/wechat-official-account-mengxi.jpg" width="150"/> | <img src="../public/images/wechat-group-main.jpg" width="150"/> | <img src="../public/images/wechat-group-announce.jpg" width="150"/> | <img src="../public/images/qq-group-560903974.jpg" width="150"/> | <img src="../public/images/qq-group-1058502344.jpg" width="150"/> | <img src="../public/images/wechat-official-account.jpg" width="150"/> |
+|                      梦曦软件开发工作室                      |                          微信总群                           |                    QQ 交流群 560903974                    |                    QQ 交流群 1058502344                    |                           微信公众号                           |
+| :----------------------------------------------------------: | :--------------------------------------------------------: | :-------------------------------------------------------: | :--------------------------------------------------------: | :------------------------------------------------------------: |
+| <img src="../public/images/wechat-official-account-mengxi.jpg" width="150"/> | <img src="../public/images/wechat-group-main.jpg" width="150"/> | <img src="../public/images/qq-group-560903974.jpg" width="150"/> | <img src="../public/images/qq-group-1058502344.jpg" width="150"/> | <img src="../public/images/wechat-official-account.jpg" width="150"/> |
 
 - 通过 [Issue](https://github.com/orgs/MengXi-Studio/issues) 反馈问题或提出建议，提交前请先搜索是否已有相似问题
 - 欢迎提交 Pull Request，请先阅读对应仓库的贡献说明
