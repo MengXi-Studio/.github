@@ -4,19 +4,19 @@
 
 <p align="center">
   <a href="https://mengxi-studio.github.io/.github/">
-    <img src="https://img.shields.io/badge/官网-MengXi--Studio-2b9939?style=for-the-badge" alt="官网">
+    <img src="https://img.shields.io/badge/官网-MengXi--Studio-b3351d?style=for-the-badge" alt="官网">
   </a>
   <a href="https://github.com/MengXi-Studio/.github/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/MengXi-Studio/.github.svg?style=for-the-badge&color=2b9939" alt="License">
+    <img src="https://img.shields.io/github/license/MengXi-Studio/.github.svg?style=for-the-badge&color=b3351d" alt="License">
   </a>
   <a href="https://uniapp.dcloud.net.cn/">
-    <img src="https://img.shields.io/badge/uni--app-官网-2b9939?style=for-the-badge" alt="uni-app">
+    <img src="https://img.shields.io/badge/uni--app-官网-b3351d?style=for-the-badge" alt="uni-app">
   </a>
   <a href="https://doc.dcloud.net.cn/uni-app-x/">
-    <img src="https://img.shields.io/badge/uni--app%20x-官网-2b9939?style=for-the-badge" alt="uni-app x">
+    <img src="https://img.shields.io/badge/uni--app%20x-官网-b3351d?style=for-the-badge" alt="uni-app x">
   </a>
   <a href="https://www.npmjs.com/org/meng-xi">
-    <img src="https://img.shields.io/badge/NPM-组织-2b9939?style=for-the-badge&logo=npm" alt="NPM">
+    <img src="https://img.shields.io/badge/NPM-组织-b3351d?style=for-the-badge&logo=npm" alt="NPM">
   </a>
 </p>
 
@@ -58,8 +58,8 @@
 
 ### 🏗 中台框架
 
-| 项目 | 简介 | 文档 |
-| --- | --- | --- |
+| 项目                                                      | 简介                                                                                      | 文档                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | [mengxi-ark](https://github.com/MengXi-Studio/mengxi-ark) | 渐进式中台前端框架（曦舟）：基座可选、业务组件双模式，适配 Ant Design Vue 与 Element Plus | [在线文档](https://mengxi-studio.github.io/mengxi-ark/) |
 
 ### 📦 模板与脚手架

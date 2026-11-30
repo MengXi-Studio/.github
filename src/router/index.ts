@@ -23,7 +23,7 @@ export const router = createRouter({
   },
 })
 
-const baseTitle = 'MengXi-Studio · uni-app / uni-app x 开源工程手册'
+const baseTitle = 'MengXi-Studio · 跨端与中后台开源工程手册'
 
 router.afterEach((to) => {
   if (to.name === 'home') {
