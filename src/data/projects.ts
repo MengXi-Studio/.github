@@ -51,6 +51,7 @@ export const projects: Project[] = [
       '返回拦截：App 物理返回键、导航栏返回、H5 浏览器后退 / 手势均可被守卫拦截（后退目标按地址栏解析，兼容 hash 与 history 两种路由模式）',
       '冷启动守卫 guardRoute()：H5 URL、小程序场景值、App deeplink 直达页面时补执行守卫链',
       '插件架构：Params / Animation / Channel / Interceptor 四类插件按需注册',
+      '全局属性 $Router / $Route：H5 端 Options API 无需 useRouter() 即可访问路由器；重复导航判定纳入 params 维度，同页不同参数可正常导航',
       '页面间通信 usePageChannel()、声明式导航 RouterLink 与 TabBar 组件、复杂参数 storage 持久化',
     ],
     install: 'npm install @meng-xi/uni-router',
@@ -86,7 +87,7 @@ router.beforeEach((to, from) => {
     features: [
       'vue-router 风格 API（createRouter + push / replace / relaunch / back），meta.isTab 自动切换 switchTab；重复导航自动拒绝、并发导航自动排队，页面栈不足时返回自动兜底（backFallback 可自定义兜底目标，覆盖无 tabBar 页工程）',
       '完整守卫体系：全局 beforeEach / beforeResolve / afterEach + 路由独享 beforeEnter + 组件内 onBeforeRouteLeave / Update / Enter，守卫超时保护；冷启动（H5 直达 / deeplink）经 guardRoute() 补跑守卫链',
-      '基于文件的路由生成（构建期 opt-in）：@meng-xi/unix-router/vite-plugin 提供 defineUniPage 宏 / route-config 块，routeGen / pagesGen / routesGen 三个独立插件可单独或组合注册，自动生成 pages.json 与路由表',
+      '基于文件的路由生成（构建期 opt-in）：@meng-xi/unix-router/vite-plugin 提供 defineUniPage 宏 / route-config 块，routeGen / pagesGen / routesGen 三个独立插件可单独或组合注册，自动生成 pages.json 与路由表；0.9.0 起宏与 route-config 支持页面级 style（navigationStyle: custom、enablePullDownRefresh，含平台细分字段），构建期原样合并进 pages.json',
       '跨页数据传递：ParamsPlugin 关联存储传参不暴露明文键名、EventsPlugin 对齐官方 events 通道语义（useOpenerEventChannel 回传数据），query 配 queryInt / queryNumber / queryBool 便捷解析',
       'interceptUniApi 拦截（opt-in）：绕过路由器直调 uni.navigateTo / switchTab 等原生导航，同样被拦截转入守卫链，业务规则无旁路',
       'AnimationPlugin 导航窗口动画（opt-in）：App 端透传原生 animationType / animationDuration，H5 端以 WAAPI 播放进入 / 退出动画，支持全局默认与单次覆盖',
